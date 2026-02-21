@@ -1,0 +1,121 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quản lý quán bia</title>
+<style>
+body{
+    font-family: Arial;
+    background:#111;
+    color:white;
+    text-align:center;
+}
+h1{color:#ffcc00;}
+.container{
+    display:grid;
+    grid-template-columns: repeat(5,1fr);
+    gap:10px;
+    padding:20px;
+}
+.ban{
+    background:#222;
+    padding:20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+.ban:hover{background:#444;}
+.modal{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+}
+.box{
+    background:#222;
+    margin:100px auto;
+    width:300px;
+    padding:20px;
+    border-radius:10px;
+}
+button{
+    margin:5px;
+    padding:10px;
+    background:#ffcc00;
+    border:none;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>🍺 Quản lý quán bia</h1>
+
+<div class="container" id="ban"></div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h2 id="tenBan"></h2>
+    <div id="menu"></div>
+    <h3 id="tong"></h3>
+    <button onclick="dong()">Đóng</button>
+  </div>
+</div>
+
+<script>
+let soBan = 20;
+
+let menu = [
+  {ten:"Bia", gia:15000},
+  {ten:"Khô cá", gia:60000},
+  {ten:"Cơm chiên", gia:50000},
+  {ten:"Mồi", gia:80000}
+];
+
+let data = {};
+
+function taoBan(){
+  let html="";
+  for(let i=1;i<=soBan;i++){
+    html += `<div class="ban" onclick="mo(${i})">Bàn ${i}</div>`;
+  }
+  document.getElementById("ban").innerHTML = html;
+}
+
+function mo(b){
+  document.getElementById("modal").style.display="block";
+  document.getElementById("tenBan").innerText="Bàn "+b;
+
+  if(!data[b]) data[b]=[];
+
+  let html="";
+  menu.forEach((m,i)=>{
+    html+=`<button onclick="them(${b},${i})">${m.ten}</button>`;
+  });
+
+  document.getElementById("menu").innerHTML=html;
+  tinhTien(b);
+}
+
+function dong(){
+  document.getElementById("modal").style.display="none";
+}
+
+function them(b,i){
+  data[b].push(menu[i]);
+  tinhTien(b);
+}
+
+function tinhTien(b){
+  let tong=0;
+  data[b].forEach(m=>tong+=m.gia);
+  document.getElementById("tong").innerText="Tổng: "+tong+"đ";
+}
+
+taoBan();
+</script>
+
+</body>
+</html>
+```
